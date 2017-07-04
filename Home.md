@@ -84,7 +84,7 @@ Differentiating based on OS type:
 {% endif %}
 ```
 
-salt with Ubuntu:
+differentiating for with Ubuntu:
 ```
 {% if grains['osfullname'] == 'Ubuntu' %}
 {% endif %}
@@ -93,4 +93,20 @@ salt with Ubuntu:
 {% if grains['osfinger'] == 'Ubuntu-14.04' %}
 {% elif grains['osfinger'] == 'Ubuntu-16.04' %}
 {% endif %}
+```
+
+differentiating based on hostname:
+```
+{% if not grains['id'][:4]=='name' %}
+{% endif %}
+
+{% if grains['host'] in ['host1', 'host2'] %}
+{% endif %}
+
+```
+
+Including other states in a state
+```
+include:
+  - path.to.state # dots used instead of slashes for paths
 ```
