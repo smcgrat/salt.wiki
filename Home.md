@@ -110,3 +110,14 @@ Including other states in a state
 include:
   - path.to.state # dots used instead of slashes for paths
 ```
+
+Package installation:
+```
+install packages that we want on every computer:
+  pkg:
+    - installed
+    - skip_suggestions: True #Force strict package naming. Disables lookup of package alternatives
+    - pkgs:
+      - iotop
+      - screen
+```
