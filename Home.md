@@ -12,10 +12,12 @@ Call a specific state from a node: `salt-call state.sls general.set_authorized_k
 Increase debug level: `salt-call -l debug state.apply`
 
 salt key:
-```$ salt-key -L # list keys on master
+```
+$ salt-key -L # list keys on master
 $ salt-key -A # accept all pending keys, unsecure
 $ salt-key -f minion-id # get fingerprint of key from minion-id
-$ salt-key -a minion-id.domain.com # accept key for that minion```
+$ salt-key -a minion-id.domain.com # accept key for that minion
+```
 
 Return all a minions grains, (information about the underlying system known to the minion):
 Remotely, from the master: `salt minion.fqdn grains.items`
