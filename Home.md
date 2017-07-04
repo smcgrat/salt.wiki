@@ -36,25 +36,25 @@ Find and replace in a file:
        - repl: "boole01.ib:/home /home nfs rw,rsize=8192,wsize=8192,soft,intr,defaults,rdma,port=2050 0 0"
 
 Differentiating via a grain based on the hardware in a minion:
-    [root@service01:/srv/salt/clusters/nodes/gpu-boole]# git diff de90ab58d35afcf8afae68967f9c44ad8ce61701 05c8aa77fdbaac42356f5ab357928e98693e528b
-    diff --git a/salt/clusters/nodes/gpu-boole/init.sls b/salt/clusters/nodes/gpu-boole/init.sls
-    index be25487..8e8d7b9 100644
-    --- a/salt/clusters/nodes/gpu-boole/init.sls
-    +++ b/salt/clusters/nodes/gpu-boole/init.sls
-    @@ -1,5 +1,7 @@
-     # setup NVIDIA GK110BGL [Tesla K40m] on Boole GPU nodes
-     
-    +{% if salt['grains.get']('gpus:model') == 'GK110BGL [Tesla K40m]' %}
-    +
-     # the nouveu modules need to be removed from the kernel
-     /etc/modprobe.d/blacklist-nouveau.conf:
-       file.managed:
-    @@ -71,3 +73,5 @@ stops after nvidia drivers reboot:
-    	   - module: system.reboot nvidia_drivers
-     
-     {% endif %}
-    +
-    +{% endif %}
+	[root@service01:/srv/salt/clusters/nodes/gpu-boole]# git diff de90ab58d35afcf8afae68967f9c44ad8ce61701 05c8aa77fdbaac42356f5ab357928e98693e528b
+	diff --git a/salt/clusters/nodes/gpu-boole/init.sls b/salt/clusters/nodes/gpu-boole/init.sls
+	index be25487..8e8d7b9 100644
+	--- a/salt/clusters/nodes/gpu-boole/init.sls
+	+++ b/salt/clusters/nodes/gpu-boole/init.sls
+	@@ -1,5 +1,7 @@
+	# setup NVIDIA GK110BGL [Tesla K40m] on Boole GPU nodes
+	
+	+{% if salt['grains.get']('gpus:model') == 'GK110BGL [Tesla K40m]' %}
+	+
+	# the nouveu modules need to be removed from the kernel
+	/etc/modprobe.d/blacklist-nouveau.conf:
+	file.managed:
+	@@ -71,3 +73,5 @@ stops after nvidia drivers reboot:
+	   - module: system.reboot nvidia_drivers
+	     
+	{% endif %}
+	+
+	+{% endif %}
 
 Differentiating based on OS type:
 	{% if grains['osfinger'] == 'Scientific Linux-6' -%}
