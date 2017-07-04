@@ -29,6 +29,20 @@ Running a salt command from the master on certain minions based on a grain:
 Find out where samba is running: 
 `salt '*.tchpc.tcd.ie' cmd.run 'service smb status > /dev/null 2>&1 && if [ "$?" == "0" ]; then me=$(hostname -s); echo "samba is running on $me"; fi'`
 
+Targets can be filtered by regular expression: `salt -E 'virtmach[0-9]' test.ping`
+
+Targets can be explicitly specified in a list: `salt -L 'foo,bar,baz,quo' test.ping`
+
+Or Multiple target types can be combined in one command: `salt -C 'G@os:Ubuntu and webser* or E@database.*' test.ping`
+
+A dry or test run can be done as follows: 
+```
+salt hprc-guest038.tchpc.tcd.ie state.highstate test=True # from the master
+salt-call state.highstate test=True # from the minion
+```
+
+To call a highstate from a node with the reboot flag set: `salt-call state.highstate pillar='{"reboot": "yes"}'`
+
 **Code Blocks and snippets from state files that can't go anywhere else**
 
 Find and replace in a file:
