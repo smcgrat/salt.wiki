@@ -23,7 +23,7 @@ Locally, from the minion: `salt-call -g`
 
 Running a salt command from the master on certain minions based on a grain: `salt -G 'osfinger:Scientific Linux-7' state.sls general.autoupdate`
 
-Find out where samba is running: `salt '*.tchpc.tcd.ie' cmd.run 'service smb status > /dev/null 2>&1 && if [ "$?" == "0" ]; then me=$(hostname -s); echo "samba is running on $me"; fi'
+Find out where samba is running: `salt '*.tchpc.tcd.ie' cmd.run 'service smb status > /dev/null 2>&1 && if [ "$?" == "0" ]; then me=$(hostname -s); echo "samba is running on $me"; fi'`
 
 **Code Blocks and snippets from state files that can't go anywhere else**
 
