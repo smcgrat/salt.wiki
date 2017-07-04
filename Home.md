@@ -20,8 +20,8 @@ $ salt-key -a minion-id.domain.com # accept key for that minion
 ```
 
 Return all a minions grains, (information about the underlying system known to the minion):
-Remotely, from the master: `salt minion.fqdn grains.items`
-Locally, from the minion: `salt-call -g`
+- Remotely, from the master: `salt minion.fqdn grains.items`
+- Locally, from the minion: `salt-call -g`
 
 Running a salt command from the master on certain minions based on a grain: 
 `salt -G 'osfinger:Scientific Linux-7' state.sls general.autoupdate`
